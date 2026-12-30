@@ -18,12 +18,12 @@
             <div class="logo1"></div>
         </div>
         <div class="navr">
-            <a href="http://" class="navc">Home</a>
-            <a href="http://"class="navc">about</a>
-            <a href="http://"class="navc">skills</a>
-            <a href="http://"class="navc">work</a>
-            <a href="http://"class="navc">Experience</a>
-            <a href="http://"class="navc">Contact</a>
+            <a href="#page1" class="navc">Home</a>
+            <a href="#page2" class="navc">about</a>
+            <a href="#skills" class="navc">skills</a>
+            <a href="#work" class="navc">work</a>
+            <a href="#experience" class="navc">Experience</a>
+            <a href="#contact" class="navc">Contact</a>
             <button class="navc">Lets Talk</button>
         </div>
     </nav>
@@ -46,7 +46,7 @@
                     <p>View My Work</p>
                 </button>
                 <button class="b2">
-                    <p>Download CV</p>
+                    <a href="https://docs.google.com/document/d/1p0uQfknMStOami4znVpnHuBthXieTq-hTZugilbQo_E/edit?usp=sharing"><p>Download CV</p></a>
                 </button>
             </div>
         </div>
@@ -108,21 +108,21 @@
     <div class="cards">
         <article>
             <div class="thumb">✒️</div>
-            <h3><a href="#">Poem-to-Visual</a></h3>
+            <h3><a href="https://github.com/Ayman0473/interactive-Poem">Poem-to-Visual</a></h3>
             <p>Web app that reads a poem's mood and keywords, then generates images for it.</p>
             <small>Python, FastAPI, React</small>
         </article>
         <article>
             <div class="thumb">🌲</div>
-            <h3><a href="#">The Road Not Taken</a></h3>
-            <p>A scroll-driven poetry website with procedurally generated video.</p>
-            <small>GSAP, ScrollTrigger, ffmpeg</small>
+            <h3><a href="https://github.com/Ayman0473/chess-arena">Chess</a></h3>
+            <p>A full-stack chess platform built with React, Express, and WebSockets .</p>
+            <small></small>
         </article>
         <article>
             <div class="thumb">🛡️</div>
-            <h3>Hinglish Scam Detector</h3>
-            <p>Planned: flags UPI and SMS scam messages written in Hinglish.</p>
-            <small>Coming soon</small>
+            <h3><a href="https://github.com/Ayman0473/Loom---Lantern">Loom and lantern</a></h3>
+            <p></p>
+            <small>Loom & Lantern is an interactive, read‑aloud children’s storybook studio built with React, Vite, and Express.</small>
         </article>
     </div>
 </section>
@@ -162,19 +162,86 @@
 <footer id="contact">
     <h2>Let's build something meaningful <span>together.</span></h2>
     <address>
-        <a href="mailto:you@example.com">you@example.com</a>
+        <a href="mailto:you@example.com">aymanadeel473@gmail.com.com</a>
         <p>Ranchi, India</p>
     </address>
     <nav class="social">
-        <a href="https://github.com/your-username">GitHub</a>
-        <a href="https://linkedin.com/in/your-username">LinkedIn</a>
+        <a href="https://github.com/Ayman0473">GitHub</a>
+        <a href="https://linkedin.com/in/">LinkedIn</a>
     </nav>
     <p class="copy">© 2026 Ayman Adeel</p>
 </footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/SplitText.min.js"></script>
 <script>
     const menuBtn = document.querySelector("#menuBtn");
     const navLinks = document.querySelector("#nav1 .navr");
     const icon = menuBtn.querySelector("i");
+
+    
+    gsap.registerPlugin(SplitText);
+
+    document.fonts.ready.then(() => {
+        gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+            SplitText.create("#page1 .text4 p", {
+                type: "lines",
+                mask: "lines",      // hides each line until it slides up
+                autoSplit: true,    // re-splits if the width changes
+                onSplit(self) {
+                    return gsap.from(self.lines, {
+                        yPercent: 100,
+                        duration: 0.8,
+                        stagger: 0.15,
+                        delay: 0.3,
+                        ease: "power3.out"
+                    });
+                }
+            });
+        });
+    });
+    document.fonts.ready.then(() => {
+        gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+            SplitText.create("#page2 .text6", {
+                type: "lines",
+                mask: "lines",
+                autoSplit: true,    // re-splits when the paragraph's width changes
+                onSplit(self) {
+                    return gsap.from(self.lines, {
+                        yPercent: 100,
+                        duration: 2,
+                        stagger: 0.15,
+                        ease: "power3.out",
+                        scrollTrigger: {
+                            trigger: "#page2 .text6",
+                            start: "top 85%",
+                            once: true
+                        }
+                    });
+                }
+            });
+        });
+    });
+    document.querySelectorAll("#page1 .button1 button, #skills .skills li, #work .cards article, #experience .cards span, #process .process li").forEach((button) => {
+        const grow = () => gsap.to(button, {
+            scale: 1.08,
+            y: -4,
+            duration: 0.3,
+            ease: "back.out(2)",
+            overwrite: "auto"
+        });
+        const reset = () => gsap.to(button, {
+            scale: 1,
+            y: 0,
+            duration: 0.3,
+            ease: "power2.out",
+            overwrite: "auto"
+        });
+
+        button.addEventListener("mouseenter", grow);
+        button.addEventListener("mouseleave", reset);
+        button.addEventListener("focusin", grow);
+        button.addEventListener("focusout", reset);
+    });
 
     menuBtn.addEventListener("click", () => {
         navLinks.classList.toggle("active");
