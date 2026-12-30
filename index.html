@@ -5,9 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    
 </head>
 <body>
     <nav id="nav1">
+         <button class="menu-btn" id="menuBtn">
+        <i class="fa-solid fa-bars"></i>
+    </button>
         <div class="navl">
             <div class="logo1"></div>
         </div>
@@ -165,5 +171,20 @@
     </nav>
     <p class="copy">© 2026 Ayman Adeel</p>
 </footer>
+<script>
+    const menuBtn = document.querySelector("#menuBtn");
+    const navLinks = document.querySelector("#nav1 .navr");
+    const icon = menuBtn.querySelector("i");
+
+    menuBtn.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+
+        if (navLinks.classList.contains("active")) {
+            icon.classList.replace("fa-bars", "fa-xmark");
+        } else {
+            icon.classList.replace("fa-xmark", "fa-bars");
+        }
+    });
+</script>
 </body>
 </html>

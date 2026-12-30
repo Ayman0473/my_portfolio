@@ -12,6 +12,15 @@ html, body{
 #nav1{
     display: flex;
     font-size: 2.5vh;
+    
+}
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
 }
 #nav1 .navl{
     width: 40%;
@@ -59,18 +68,18 @@ html, body{
     flex-direction: column;
     justify-content: space-evenly;
     align-items: right;
-    height: 60vh;
-    width: 50vh;
+    height: 60vmax;
+    width: 50vmax;
 
 }
 #page1 .page1l .text1 {
-    font-size: 3vh;
+    font-size: 3vmax;
     
 }
 
 #page1 .page1l .text2 {
-    width: 44vh;
-    font-size: 8vh;
+    width: 44vmax;
+    font-size: 8vmax;
     display: flex;
     justify-content: space-between;
 }
@@ -78,36 +87,36 @@ html, body{
     color: orange;
 }
 #page1 .page1l .text3 {
-    font-size: 5vh;
+    font-size: 5vmax;
     color: rgb(106, 117, 117);
 }
 #page1 .page1l .text4 {
-    font-size: 3vh;
+    font-size: 3vmax;
     color: rgb(118, 124, 129);
 }
 #page1 .page1l .button1{
-    width: 47vh;
+    width: 47vmax;
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 #page1 .page1l .button1 .b1{
-    width: 20vh;
-    height: 5vh;
-    font-size: 2vh;
+    width: 20vmax;
+    height: 5vmax;
+    font-size: 2vmax;
     border-radius: 15vh;
     background-color: rgb(247, 209, 139);
 }
 #page1 .page1l .button1 .b2{
-    width: 23vh;
-    height: 5vh;
-    font-size: 2vh;
+    width: 23vmax;
+    height: 5vmax;
+    font-size: 2vmax;
     border-radius: 15vh;
     background-color: white;
 }
 #page1 .img1{
-    height: 70vh;
-    width: 70vh;
+    height: 40vmax;
+    width: 40vmax;
     background-image: url(https://static.vecteezy.com/system/resources/previews/068/029/910/non_2x/cartoon-illustration-of-a-young-man-working-on-a-laptop-computer-vector.jpg);
     background-size: cover;
     background-position: center;
@@ -118,8 +127,8 @@ html, body{
     justify-content: space-evenly;
 }
 #page2 .img2{
-    height: 70vh;
-    width: 70vh;
+    height: 40vmax;
+    width: 40vmax;
     background-image: url(https://thumbs.dreamstime.com/b/simple-line-art-illustration-boy-reading-book-great-educational-editorial-commercial-use-boy-reading-book-sitting-385776464.jpg);
     background-size: cover;
     background-position: center;
@@ -328,7 +337,70 @@ footer a { color: black; }
 
 @media (max-width: 600px) {
     .block, footer { padding-left: 3vh; padding-right: 3vh; }
+
 }
 
+@media ( orientation: portrait) {
+    #page2 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column-reverse;
+        margin-left: 17vh;
+    }
+    #page2 .page2r{
+        align-items: center;
+        justify-content: center ;
+    }
+    #page2 .page2r .text6{
+        width: 100vw;
+    }
+    #page2 .page2r .text7{
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr 1fr;
+        width: 100vw;
 
+    }
+    #page1 {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-left: 17vh;
+    }
+    #page1 .page1l{
+        
+        align-items: right;
+        justify-content: center ;
+    }
+    #nav1 {
+    position: relative;
+    }
+    #nav1 .navr{
+        display: none;
+        position: absolute;
+        top: 70px;
+        right: 0;
+
+        width: 75%;
+        height: 70vh;
+        padding: 25px;
+
+        background: #ffffff;
+
+        flex-direction: column;
+        align-items: center;
+    }
+    .menu-btn {
+        position: absolute;
+        top: 2vh;
+        right: 3vh;
+        z-index: 2;
+        display: block;
+        color: #c76a00;
+    }
+    #nav1 .navr.active {
+        display: flex;
+    }
+}
 
